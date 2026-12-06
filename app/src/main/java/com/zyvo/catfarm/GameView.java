@@ -5,6 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
@@ -75,6 +76,9 @@ public class GameView extends View {
     final Paint wp = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Paint ui = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    // Мультяшный вектор кота (res/drawable/ic_cat.xml)
+    Drawable catDrawable;
 
     // ---------- камера / игрок ----------
     float worldScale = 1f;
@@ -224,6 +228,7 @@ public class GameView extends View {
         dens = context.getResources().getDisplayMetrics().density;
         if (dens <= 0) dens = 1f;
         loadUiMetrics(context);
+        catDrawable = context.getDrawable(R.drawable.ic_cat);
         setFocusable(true);
         setKeepScreenOn(true);
 
@@ -1205,8 +1210,7 @@ public class GameView extends View {
             drawCustomer(c, customers.get(i), i, now);
         }
 
-        Art.cat(c, wp, tp, px, py, 92f, 0xFFF0A75E, 0xFFFBE3C4, 0xFFC97C3E,
-                walkPhase, (now % 4300L) < 150L, facing, true);
+        drawCat(c, px, py, 92f, facing, walkPhase, moving);
 
         if (nearType != INT_NONE && panel == PANEL_NONE) {
             drawHighlight(c, now);
@@ -1739,6 +1743,26 @@ public class GameView extends View {
                 sw / 2 + hintW / 2, hy + dp(13), dp(14), 0xAA2A1A10);
         fitText(c, hint, sw / 2, hy + dp(4), hintW - dp(18), dp(11.5f),
                 0xFFFFF3DA, Paint.Align.CENTER, false);
+    }
+
+    /** Рисует векторного кота: x,y — точка «под лапами» (центр тени). */
+    void drawCat(Canvas c, float x, float y, float s, int facing,
+                 float walk, boolean moving) {
+        if (catDrawable == null) return;
+        Art.shadow(c, ui, x, y - s * 0.02f, s * 0.42f, s * 0.12f);
+        float bob = moving ? (float) Math.sin(walk) * s * 0.03f : 0f;
+        // 1.3*s — старый силуэт занимал ~1.15*s над лапами; вписываем так же.
+        float side = s * 1.30f;
+        // по viewport контент кончается на y=306/320 → сдвигаем, чтобы лапы
+        // векторного кота стояли ровно на точке якоря.
+        float pad = side * (14f / 320f);
+        c.save();
+        c.translate(x, y - bob);
+        if (facing < 0) c.scale(-1f, 1f);
+        catDrawable.setBounds(Math.round(-side / 2f), Math.round(-side + pad),
+                Math.round(side / 2f), Math.round(pad));
+        catDrawable.draw(c);
+        c.restore();
     }
 
     void uiPill(Canvas c, float l, float t, float r, float b) {

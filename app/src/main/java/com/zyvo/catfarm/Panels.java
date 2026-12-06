@@ -622,9 +622,8 @@ public class Panels {
         Art.emoji(c, g.tp, "\uD83C\uDF3F", l + g.dp(34), t + cardH * 0.25f, g.dp(20));
         Art.emoji(c, g.tp, "\uD83C\uDF44", l + artW - g.dp(24), t + cardH * 0.28f, g.dp(18));
         Art.emoji(c, g.tp, "\uD83C\uDF53", l + g.dp(28), t + cardH * 0.68f, g.dp(18));
-        Art.cat(c, g.ui, g.tp, l + artW / 2f, t + cardH - g.dp(48),
-                Math.min(g.dp(150), cardH * 0.44f), 0xFFF0A75E, 0xFFFBE3C4,
-                0xFFC97C3E, 0, false, 1, true);
+        g.drawCat(c, l + artW / 2f, t + cardH - g.dp(48),
+                Math.min(g.dp(150), cardH * 0.44f), 1, 0f, false);
 
         // текст
         float tx = l + artW + g.dp(22);

@@ -47,5 +47,18 @@ Device: 1220x2712 px, 446 dpi, 6.67", Android 14 (landscape game).
 - [x] styles.xml (+ values-v28 cutout shortEdges) replaces themes.xml
 - [ ] CI build green + HUD fit verified on 1220x2712 math
 
+# ART STYLE — Little Kitty / Big City cartoon (2026-12-06)
+Direction: soft rounded shapes, thick dark outlines (#3F2B1F), flat pastel fills
+(warm yellow #F6C46F, cream #FFF3DA, soft green #7DBE63, soft red #EE8B7C),
+subtle shading patches; UI panels rounded, soft shadow, no sharp corners.
+Assets are XML-only (vector + shape), no PNG.
+- [x] drawable/ic_cat.xml — big head, small body, expressive eyes, whiskers, tail
+- [x] drawable/ic_ing_carrot.xml, ic_ing_mushroom.xml, ic_ing_berry.xml (48vp icons)
+- [x] drawable/bg_btn_primary.xml — rounded gradient button w/ thick outline
+- [ ] Wire cat vector into Art.cat call sites (world + tutorials)
+- [ ] Replace ingredient emoji with the 3 icons in nodes/inventory/kitchen
+- [ ] Restyle UI panels/pills/HUD with the cartoon palette + outline stroke
+- [ ] Push + verify build green; show preview to owner
+
 # NOW
-Screen adaptation for POCO X6 Pro DONE: run #2 (234126f) green, release apk-2 (70,248 bytes). Next: user installs apk-2, checks HUD/text on 1220x2712 and reports. No graphics changed.
+Cartoon phase 1 done: 5 vector/shape assets written, pushed for aapt2 validation. Next: owner reviews XML, then wiring + palette restyle.
