@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Мурка: big-head cartoon cat, flat pastel fur + thick dark outline.
+     320x320 viewport; draw with setBounds() at any size. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="320"
+    android:viewportHeight="320">
+
+    <!-- tail: dark outline under fur -->
+    <path
+        android:pathData="M220,252 C264,266 288,234 272,196"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="34"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M220,252 C264,266 288,234 272,196"
+        android:strokeColor="#F6C46F"
+        android:strokeWidth="20"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- ears (behind head): outer + pink inner -->
+    <path
+        android:pathData="M88,84 L114,12 L154,80 Z"
+        android:fillColor="#F6C46F"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="9"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M232,84 L206,12 L166,80 Z"
+        android:fillColor="#F6C46F"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="9"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M104,74 L116,34 L136,70 Z"
+        android:fillColor="#F7A8B0" />
+    <path
+        android:pathData="M216,74 L204,34 L184,70 Z"
+        android:fillColor="#F7A8B0" />
+
+    <!-- body -->
+    <path
+        android:pathData="M160,172 C204,172 230,200 230,236 C230,272 202,294 160,294 C118,294 90,272 90,236 C90,200 116,172 160,172 Z"
+        android:fillColor="#F6C46F"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="9" />
+    <!-- belly -->
+    <path
+        android:pathData="M160,214 C184,214 198,230 198,250 C198,272 180,286 160,286 C140,286 122,272 122,250 C122,230 136,214 160,214 Z"
+        android:fillColor="#FFF3DA" />
+
+    <!-- paws -->
+    <path
+        android:pathData="M101,292 a25,14 0 1,0 50,0 a25,14 0 1,0 -50,0 Z"
+        android:fillColor="#FFF3DA"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="8" />
+    <path
+        android:pathData="M169,292 a25,14 0 1,0 50,0 a25,14 0 1,0 -50,0 Z"
+        android:fillColor="#FFF3DA"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="8" />
+
+    <!-- head (big) -->
+    <path
+        android:pathData="M76,120 a84,84 0 1,0 168,0 a84,84 0 1,0 -168,0 Z"
+        android:fillColor="#F6C46F"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="10" />
+
+    <!-- blush -->
+    <path
+        android:pathData="M89,152 a15,9 0 1,0 30,0 a15,9 0 1,0 -30,0 Z"
+        android:fillColor="#F79AA4"
+        android:fillAlpha="0.5" />
+    <path
+        android:pathData="M201,152 a15,9 0 1,0 30,0 a15,9 0 1,0 -30,0 Z"
+        android:fillColor="#F79AA4"
+        android:fillAlpha="0.5" />
+
+    <!-- eyes -->
+    <path
+        android:pathData="M108,112 a18,24 0 1,0 36,0 a18,24 0 1,0 -36,0 Z"
+        android:fillColor="#3A2A20" />
+    <path
+        android:pathData="M174,112 a18,24 0 1,0 36,0 a18,24 0 1,0 -36,0 Z"
+        android:fillColor="#3A2A20" />
+    <path
+        android:pathData="M113.5,101 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M179.5,101 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M184.5,120 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- muzzle -->
+    <path
+        android:pathData="M128,154 a32,22 0 1,0 64,0 a32,22 0 1,0 -64,0 Z"
+        android:fillColor="#FFF3DA" />
+
+    <!-- nose -->
+    <path
+        android:pathData="M151,144 Q160,139 169,144 Q167,152 160,154 Q153,152 151,144 Z"
+        android:fillColor="#F58C93"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="2.5" />
+
+    <!-- mouth -->
+    <path
+        android:pathData="M160,154 C159,161 153,163 149,159 M160,154 C161,161 167,163 171,159"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- whiskers -->
+    <path
+        android:pathData="M126,148 L84,138 M124,156 L80,156 M126,164 L86,174 M194,148 L236,138 M196,156 L240,156 M194,164 L234,174"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>

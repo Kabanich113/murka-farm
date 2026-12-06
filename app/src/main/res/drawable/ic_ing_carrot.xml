@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Морковь: cartoon icon, thick outline, flat pastel. 48x48 viewport. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- leaves -->
+    <path
+        android:pathData="M18,14 C15,9 16,4 20,3 C21.5,7 20.5,11 19.5,14 Z"
+        android:fillColor="#7DBE63"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M22,13 C23,7 27,4 31,5 C30,9 27,12 24,14 Z"
+        android:fillColor="#7DBE63"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round" />
+
+    <!-- carrot body -->
+    <path
+        android:pathData="M17,12 C23,9 31,12 32,19 C32.8,24 28,33 23.6,43.2 C22.8,45 20.2,45 19.4,43.2 C16.6,36 13.2,27 13.6,21 C13.8,16.8 15,13.2 17,12 Z"
+        android:fillColor="#F49B4A"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round" />
+
+    <!-- shading on the right edge -->
+    <path
+        android:pathData="M26,15 C29,18 29,22 27,27 C25.5,32 24,37 22.5,41"
+        android:strokeColor="#E0813A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- texture strokes -->
+    <path
+        android:pathData="M18,22 L26,20 M19,29 L25,27 M20,36 L24,34"
+        android:strokeColor="#C96A2E"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>

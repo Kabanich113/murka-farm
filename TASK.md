@@ -48,4 +48,4 @@ Device: 1220x2712 px, 446 dpi, 6.67", Android 14 (landscape game).
 - [ ] CI build green + HUD fit verified on 1220x2712 math
 
 # NOW
-Screen adaptation for POCO X6 Pro implemented. Next: push and verify build, then report dimens/styles + HUD fit numbers. No graphics changed.
+Screen adaptation for POCO X6 Pro DONE: run #2 (234126f) green, release apk-2 (70,248 bytes). Next: user installs apk-2, checks HUD/text on 1220x2712 and reports. No graphics changed.

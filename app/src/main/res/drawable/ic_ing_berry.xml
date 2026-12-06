@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ягода (клубника): cartoon icon, thick outline, flat pastel. 48x48 viewport. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- berry body -->
+    <path
+        android:pathData="M24,43 C15,37 9.5,29 11,21.5 C12,15.5 18.5,13.5 24,18 C29.5,13.5 36,15.5 37,21.5 C38.5,29 33,37 24,43 Z"
+        android:fillColor="#F2706E"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round" />
+
+    <!-- highlight -->
+    <path
+        android:pathData="M15,24 C14,20 16,17 19,16"
+        android:strokeColor="#FFA8A2"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- seeds -->
+    <path
+        android:pathData="M16.4,24 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
+        android:fillColor="#FFE08A" />
+    <path
+        android:pathData="M22.4,22 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
+        android:fillColor="#FFE08A" />
+    <path
+        android:pathData="M28.4,24 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
+        android:fillColor="#FFE08A" />
+    <path
+        android:pathData="M19.4,31 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
+        android:fillColor="#FFE08A" />
+    <path
+        android:pathData="M25.4,31 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
+        android:fillColor="#FFE08A" />
+    <path
+        android:pathData="M22.4,37.5 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
+        android:fillColor="#FFE08A" />
+
+    <!-- crown -->
+    <path
+        android:pathData="M17,17 L12,8 L20,11 L24,5 L28,11 L36,8 L31,17 Z"
+        android:fillColor="#7DBE63"
+        android:strokeColor="#3F2B1F"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round" />
+</vector>
