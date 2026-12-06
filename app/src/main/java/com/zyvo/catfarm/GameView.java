@@ -60,8 +60,17 @@ public class GameView extends View {
     final GameState state;
     final Random rnd = new Random();
     float dens;
+    float scaledDens;
+    float textScale = 0.8f;
     float sw, sh;
     float safeL, safeR, safeT, safeB;
+
+    // ---------- метрики интерфейса (res/values*sw*dp/dimens.xml) ----------
+    float hudH, hudPad, hudGap, hudCoinW, hudDayW, hudInvW, hudTasksW;
+    float hintMaxW, hintMinW, hintBottom;
+    float toastH, toastMaxW, toastTop;
+    float panelMaxW, panelMargin, panelHeaderH, panelCorner;
+    float actionRadius, joystickRadius, actionMarginX, actionMarginY, joystickMarginX, controlsBottom;
 
     final Paint wp = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Paint ui = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -214,6 +223,7 @@ public class GameView extends View {
         this.ctx = context;
         dens = context.getResources().getDisplayMetrics().density;
         if (dens <= 0) dens = 1f;
+        loadUiMetrics(context);
         setFocusable(true);
         setKeepScreenOn(true);
 
@@ -227,6 +237,47 @@ public class GameView extends View {
             panel = PANEL_TUTORIAL;
         }
         nextCustomerAt = System.currentTimeMillis() + 12000L;
+    }
+
+    /**
+     * Читает layout-метрики из ресурсов: values-sw411dp (основной,
+     * POCO X6 Pro), values-sw360dp (fallback) и values (малые экраны).
+     * Текстовые размеры в коде задаются как dp(x), но рисуются в sp:
+     * textPx() переводит их один раз через scaledDensity и textScale.
+     */
+    void loadUiMetrics(Context context) {
+        android.content.res.Resources res = context.getResources();
+        scaledDens = res.getDisplayMetrics().scaledDensity;
+        if (scaledDens <= 0) scaledDens = dens;
+        textScale = res.getInteger(R.integer.game_text_scale_percent) / 100f;
+        hudH = res.getDimensionPixelSize(R.dimen.hud_height);
+        hudPad = res.getDimensionPixelSize(R.dimen.hud_pad);
+        hudGap = res.getDimensionPixelSize(R.dimen.hud_gap);
+        hudCoinW = res.getDimensionPixelSize(R.dimen.hud_coin_w);
+        hudDayW = res.getDimensionPixelSize(R.dimen.hud_day_w);
+        hudInvW = res.getDimensionPixelSize(R.dimen.hud_inv_w);
+        hudTasksW = res.getDimensionPixelSize(R.dimen.hud_tasks_w);
+        hintMaxW = res.getDimensionPixelSize(R.dimen.hint_max_w);
+        hintMinW = res.getDimensionPixelSize(R.dimen.hint_min_w);
+        hintBottom = res.getDimensionPixelSize(R.dimen.hint_bottom);
+        toastH = res.getDimensionPixelSize(R.dimen.toast_h);
+        toastMaxW = res.getDimensionPixelSize(R.dimen.toast_max_w);
+        toastTop = res.getDimensionPixelSize(R.dimen.toast_top);
+        panelMaxW = res.getDimensionPixelSize(R.dimen.panel_max_w);
+        panelMargin = res.getDimensionPixelSize(R.dimen.panel_margin);
+        panelHeaderH = res.getDimensionPixelSize(R.dimen.panel_header_h);
+        panelCorner = res.getDimensionPixelSize(R.dimen.panel_corner);
+        actionRadius = res.getDimensionPixelSize(R.dimen.action_radius);
+        joystickRadius = res.getDimensionPixelSize(R.dimen.joystick_radius);
+        actionMarginX = res.getDimensionPixelSize(R.dimen.action_margin_x);
+        actionMarginY = res.getDimensionPixelSize(R.dimen.action_margin_y);
+        joystickMarginX = res.getDimensionPixelSize(R.dimen.joystick_margin_x);
+        controlsBottom = res.getDimensionPixelSize(R.dimen.controls_bottom);
+    }
+
+    /** dp(x)-пиксели -> пиксели sp (учитывает fontScale и -20%). */
+    float textPx(float sizeDpPx) {
+        return sizeDpPx / dens * scaledDens * textScale;
     }
 
     // =====================================================================
@@ -281,12 +332,12 @@ public class GameView extends View {
         sh = h;
         worldScale = sh / 900f;
         if (worldScale <= 0f) worldScale = 1f;
-        joyRadiusPx = dp(64);
-        actR = dp(52);
-        actCX = sw - safeR - dp(88);
-        actCY = sh - dp(94);
-        joyBaseX = safeL + dp(108);
-        joyBaseY = sh - dp(96);
+        joyRadiusPx = joystickRadius;
+        actR = actionRadius;
+        actCX = sw - safeR - actionMarginX;
+        actCY = sh - actionMarginY;
+        joyBaseX = safeL + joystickMarginX;
+        joyBaseY = sh - controlsBottom;
         joyKnobX = joyBaseX;
         joyKnobY = joyBaseY;
         cameraReady = false;
@@ -326,11 +377,11 @@ public class GameView extends View {
             }
         }
         if (sw > 0 && sh > 0) {
-            actCX = sw - safeR - dp(88);
-            actCY = sh - dp(94);
+            actCX = sw - safeR - actionMarginX;
+            actCY = sh - actionMarginY;
             if (!joyActive) {
-                joyBaseX = safeL + dp(108);
-                joyBaseY = sh - dp(96);
+                joyBaseX = safeL + joystickMarginX;
+                joyBaseY = sh - controlsBottom;
                 joyKnobX = joyBaseX;
                 joyKnobY = joyBaseY;
             }
@@ -1595,39 +1646,55 @@ public class GameView extends View {
     // =====================================================================
 
     void drawHUD(Canvas c, long now) {
-        float top = safeT + dp(10);
-        float hh = dp(42);
-
-        float cw = dp(118);
-        uiPill(c, safeL + dp(12), top, safeL + dp(12) + cw, top + hh);
-        float coinCx = safeL + dp(12) + dp(23);
+        float top = safeT + hudPad;
+        float hh = hudH;
+        float pad = hudPad;
+        float gap = hudGap;
         float coinCy = top + hh / 2f;
-        Art.circle(c, ui, coinCx, coinCy, dp(13), 0xFFD9A128);
-        Art.circle(c, ui, coinCx, coinCy, dp(10), 0xFFF7CA55);
-        Art.text(c, tp, "М", coinCx, coinCy + dp(4.5f), dp(11), 0xFF8A5A20, Paint.Align.CENTER, true);
-        Art.text(c, tp, String.valueOf(state.coins), safeL + dp(43), coinCy + dp(6),
-                dp(17), COL_TEXT, Paint.Align.LEFT, true);
 
-        float dw = dp(108);
-        float dx = safeL + dp(12) + cw + dp(8);
+        // Адаптивные ширины: на узком экране/с вырезом группы сжимаются,
+        // поэтому левая (монеты, день) и правая (Задания, Сумка) не пересекутся.
+        float cw = hudCoinW;
+        float dw = hudDayW;
+        float invW = hudInvW;
+        float taskW = hudTasksW;
+        float avail = sw - safeL - safeR;
+        float need = pad * 2f + cw + gap + dw + dp(24) + taskW + gap + invW;
+        if (need > avail) {
+            float k = Math.max(0.55f, (avail - dp(12)) / (need - dp(12)));
+            cw *= k;
+            dw *= k;
+            invW *= k;
+            taskW *= k;
+            gap = Math.max(dp(4), gap * k);
+        }
+
+        uiPill(c, safeL + pad, top, safeL + pad + cw, top + hh);
+        float coinCx = safeL + pad + hh * 0.52f;
+        float coinR = hh * 0.30f;
+        Art.circle(c, ui, coinCx, coinCy, coinR, 0xFFD9A128);
+        Art.circle(c, ui, coinCx, coinCy, coinR * 0.78f, 0xFFF7CA55);
+        txt(c, "М", coinCx, coinCy + hh * 0.10f, hh * 0.25f, 0xFF8A5A20,
+                Paint.Align.CENTER, true);
+        txt(c, String.valueOf(state.coins), safeL + pad + hh * 0.98f,
+                coinCy + hh * 0.14f, hh * 0.38f, COL_TEXT, Paint.Align.LEFT, true);
+
+        float dx = safeL + pad + cw + gap;
         uiPill(c, dx, top, dx + dw, top + hh);
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String icon = (hour >= 19 || hour < 6) ? "\uD83C\uDF19" : "\u2600\uFE0F";
-        Art.emoji(c, tp, icon, dx + dp(20), coinCy, dp(16));
-        Art.text(c, tp, "День " + state.dayNumber, dx + dp(33), coinCy + dp(5),
-                dp(14), COL_TEXT, Paint.Align.LEFT, true);
+        Art.emoji(c, tp, icon, dx + hh * 0.45f, coinCy, hh * 0.36f);
+        txt(c, "День " + state.dayNumber, dx + hh * 0.75f, coinCy + hh * 0.11f,
+                hh * 0.31f, COL_TEXT, Paint.Align.LEFT, true);
 
-        float invW = dp(106);
-        float taskW = dp(126);
-        float gap = dp(8);
-        float invX2 = sw - safeR - dp(12);
+        float invX2 = sw - safeR - pad;
         float invX1 = invX2 - invW;
         float taskX2 = invX1 - gap;
         float taskX1 = taskX2 - taskW;
 
         uiPill(c, taskX1, top, taskX2, top + hh);
-        Art.emoji(c, tp, "\uD83D\uDCCB", taskX1 + dp(18), coinCy, dp(17));
-        Art.text(c, tp, "Задания", taskX1 + dp(32), coinCy + dp(5), dp(14),
+        Art.emoji(c, tp, "\uD83D\uDCCB", taskX1 + hh * 0.42f, coinCy, hh * 0.38f);
+        txt(c, "Задания", taskX1 + hh * 0.74f, coinCy + hh * 0.11f, hh * 0.30f,
                 COL_TEXT, Paint.Align.LEFT, true);
         boolean hasClaim = false;
         for (GameState.DailyTask t : state.tasks) {
@@ -1640,8 +1707,8 @@ public class GameView extends View {
         addHit(taskX1, top, taskX2, top + hh, "tasks", 0);
 
         uiPill(c, invX1, top, invX2, top + hh);
-        Art.emoji(c, tp, "\uD83C\uDF92", invX1 + dp(18), coinCy, dp(17));
-        Art.text(c, tp, "Сумка", invX1 + dp(32), coinCy + dp(5), dp(14),
+        Art.emoji(c, tp, "\uD83C\uDF92", invX1 + hh * 0.42f, coinCy, hh * 0.38f);
+        txt(c, "Сумка", invX1 + hh * 0.74f, coinCy + hh * 0.11f, hh * 0.30f,
                 COL_TEXT, Paint.Align.LEFT, true);
         addHit(invX1, top, invX2, top + hh, "inv", 0);
 
@@ -1661,9 +1728,13 @@ public class GameView extends View {
         } else {
             hint = "Иди по карте, собирай продукты и веди хозяйство";
         }
-        float hintW = Math.min(sw - safeL - safeR - dp(320), dp(430));
-        if (hintW < dp(220)) hintW = dp(220);
-        float hy = sh - safeB - dp(22);
+        float joystickExtent = joystickMarginX + joystickRadius;
+        float actionExtent = actionMarginX + actionRadius;
+        float maxByControls = sw - safeL - safeR
+                - 2f * Math.max(joystickExtent, actionExtent) - dp(28);
+        float hintW = Math.min(hintMaxW, maxByControls);
+        if (hintW < dp(140)) hintW = dp(140);
+        float hy = sh - safeB - hintBottom;
         Art.roundRect(c, ui, sw / 2 - hintW / 2, hy - dp(15),
                 sw / 2 + hintW / 2, hy + dp(13), dp(14), 0xAA2A1A10);
         fitText(c, hint, sw / 2, hy + dp(4), hintW - dp(18), dp(11.5f),
@@ -1676,8 +1747,8 @@ public class GameView extends View {
     }
 
     void drawControls(Canvas c, long now) {
-        float bx = joyActive ? joyBaseX : (safeL + dp(108));
-        float by = joyActive ? joyBaseY : (sh - safeB - dp(96));
+        float bx = joyActive ? joyBaseX : (safeL + joystickMarginX);
+        float by = joyActive ? joyBaseY : (sh - safeB - controlsBottom);
         float rad = joyRadiusPx;
         Art.circle(c, ui, bx, by, rad, joyActive ? 0x66FFFFFF : 0x3DFFFFFF);
         Art.stroke(ui, 0x99FFF6E0, dp(3));
@@ -1747,7 +1818,7 @@ public class GameView extends View {
         if (toasts.isEmpty()) return;
         long now = System.currentTimeMillis();
         int start = Math.max(0, toasts.size() - 3);
-        float y = safeT + dp(64);
+        float y = safeT + toastTop;
         for (int i = start; i < toasts.size(); i++) {
             Toast t = toasts.get(i);
             float age = (now - t.start) / 1000f;
@@ -1756,8 +1827,8 @@ public class GameView extends View {
             else if (age > 2.6f) alpha = Math.max(0f, 1f - (age - 2.6f) / 0.7f);
             int a = (int) (alpha * 210);
             if (a <= 4) continue;
-            float w = Math.min(sw - safeL - safeR - dp(40), dp(460));
-            float h = dp(34);
+            float w = Math.min(sw - safeL - safeR - dp(40), toastMaxW);
+            float h = toastH;
             Art.roundRect(c, ui, sw / 2 - w / 2, y, sw / 2 + w / 2, y + h,
                     dp(17), (a << 24) | 0x2A1A10);
             fitText(c, t.text, sw / 2, y + h / 2 + dp(4.5f), w - dp(26), dp(12),
@@ -1778,21 +1849,21 @@ public class GameView extends View {
 
     void txt(Canvas c, String s, float x, float baseline, float sizeDp, int color,
              Paint.Align align, boolean bold) {
-        Art.text(c, tp, s, x, baseline, sizeDp * dens, color, align, bold);
+        Art.text(c, tp, s, x, baseline, textPx(sizeDp), color, align, bold);
     }
 
     void fitText(Canvas c, String s, float x, float baseline, float maxW, float sizeDp,
                  int color, Paint.Align align, boolean bold) {
         if (s == null) return;
-        float size = sizeDp * dens;
+        float size = textPx(sizeDp);
         tp.setStyle(Paint.Style.FILL);
         tp.setColor(color);
         tp.setTextAlign(align);
         tp.setTypeface(android.graphics.Typeface.create("sans-serif",
                 bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
         tp.setTextSize(size);
-        while (size > dp(7) && tp.measureText(s) > maxW) {
-            size -= dp(0.5f);
+        while (size > textPx(dp(7)) && tp.measureText(s) > maxW) {
+            size -= textPx(dp(0.5f));
             tp.setTextSize(size);
         }
         c.drawText(s, x, baseline, tp);
@@ -1800,7 +1871,7 @@ public class GameView extends View {
 
     float wrapText(Canvas c, String text, float x, float baseline, float maxW,
                    float sizeDp, int color, boolean bold, int maxLines) {
-        float size = sizeDp * dens;
+        float size = textPx(sizeDp);
         tp.setStyle(Paint.Style.FILL);
         tp.setColor(color);
         tp.setTextAlign(Paint.Align.LEFT);
@@ -1873,29 +1944,29 @@ public class GameView extends View {
         Art.fill(ui, 0xC020140C);
         c.drawRect(0, 0, sw, sh, ui);
 
-        float maxW = dp(1120);
-        float l = Math.max(safeL + dp(10), (sw - maxW) / 2f);
-        float r = Math.min(sw - safeR - dp(10), l + maxW);
-        float t = safeT + dp(8);
-        float b = sh - safeB - dp(8);
+        float maxW = panelMaxW;
+        float l = Math.max(safeL + panelMargin, (sw - maxW) / 2f);
+        float r = Math.min(sw - safeR - panelMargin, l + maxW);
+        float t = safeT + panelMargin;
+        float b = sh - safeB - panelMargin;
         panelCard.set(l, t, r, b);
 
-        Art.roundRect(c, ui, l, t + dp(4), r, b + dp(5), dp(22), 0x55000000);
-        Art.roundRect(c, ui, l, t, r, b, dp(22), COL_CARD);
+        Art.roundRect(c, ui, l, t + dp(4), r, b + dp(5), panelCorner, 0x55000000);
+        Art.roundRect(c, ui, l, t, r, b, panelCorner, COL_CARD);
 
-        Art.roundRect(c, ui, l, t, r, t + dp(56), dp(22), COL_BROWN);
+        Art.roundRect(c, ui, l, t, r, t + panelHeaderH, panelCorner, COL_BROWN);
         Art.fill(ui, COL_BROWN);
-        c.drawRect(l, t + dp(42), r, t + dp(56), ui);
+        c.drawRect(l, t + panelHeaderH - dp(14), r, t + panelHeaderH, ui);
 
-        fitText(c, title, l + dp(20), t + dp(35), (r - l) * 0.5f - dp(24),
-                dp(19), COL_CREAM, Paint.Align.LEFT, true);
+        fitText(c, title, l + dp(20), t + panelHeaderH - dp(21),
+                (r - l) * 0.5f - dp(24), dp(19), COL_CREAM, Paint.Align.LEFT, true);
         if (subtitle != null && subtitle.length() > 0) {
-            fitText(c, subtitle, r - dp(58), t + dp(34), (r - l) * 0.42f,
-                    dp(11), 0xCCFFF3DA, Paint.Align.RIGHT, false);
+            fitText(c, subtitle, r - dp(58), t + panelHeaderH - dp(22),
+                    (r - l) * 0.42f, dp(11), 0xCCFFF3DA, Paint.Align.RIGHT, false);
         }
 
         float cx = r - dp(26);
-        float cy = t + dp(28);
+        float cy = t + panelHeaderH / 2f;
         Art.circle(c, ui, cx, cy, dp(14), 0x33FFFFFF);
         Art.stroke(ui, 0xFFFFF3DA, dp(2));
         c.drawLine(cx - dp(5), cy - dp(5), cx + dp(5), cy + dp(5), ui);
@@ -1912,7 +1983,7 @@ public class GameView extends View {
     }
 
     float contentTop() {
-        return panelCard.top + dp(60);
+        return panelCard.top + panelHeaderH + dp(4);
     }
 
     float contentBottom() {

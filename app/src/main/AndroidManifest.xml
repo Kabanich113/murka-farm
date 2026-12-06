@@ -4,6 +4,26 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="true" />
 
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+
+    <!-- xxhdpi (480) — целевой класс POCO X6 Pro; остальные плотности
+         оставлены, чтобы не отсекать установку на другие телефоны. -->
+    <compatible-screens>
+        <screen android:screenSize="normal" android:screenDensity="240" />
+        <screen android:screenSize="normal" android:screenDensity="320" />
+        <screen android:screenSize="normal" android:screenDensity="480" />
+        <screen android:screenSize="normal" android:screenDensity="640" />
+        <screen android:screenSize="large" android:screenDensity="240" />
+        <screen android:screenSize="large" android:screenDensity="320" />
+        <screen android:screenSize="large" android:screenDensity="480" />
+        <screen android:screenSize="large" android:screenDensity="640" />
+    </compatible-screens>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

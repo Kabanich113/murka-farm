@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fallback: sw >= 360dp (covers 400-410dp devices reporting 480dpi) -->
+    <dimen name="hud_height">40dp</dimen>
+    <dimen name="hud_pad">10dp</dimen>
+    <dimen name="hud_gap">6dp</dimen>
+    <dimen name="hud_coin_w">100dp</dimen>
+    <dimen name="hud_day_w">92dp</dimen>
+    <dimen name="hud_inv_w">92dp</dimen>
+    <dimen name="hud_tasks_w">108dp</dimen>
+
+    <dimen name="hint_max_w">380dp</dimen>
+    <dimen name="hint_min_w">190dp</dimen>
+    <dimen name="hint_bottom">16dp</dimen>
+
+    <dimen name="toast_h">30dp</dimen>
+    <dimen name="toast_max_w">380dp</dimen>
+    <dimen name="toast_top">54dp</dimen>
+
+    <dimen name="panel_max_w">980dp</dimen>
+    <dimen name="panel_margin">6dp</dimen>
+    <dimen name="panel_header_h">50dp</dimen>
+    <dimen name="panel_corner">18dp</dimen>
+
+    <dimen name="action_radius">46dp</dimen>
+    <dimen name="joystick_radius">58dp</dimen>
+    <dimen name="action_margin_x">76dp</dimen>
+    <dimen name="action_margin_y">82dp</dimen>
+    <dimen name="joystick_margin_x">92dp</dimen>
+    <dimen name="controls_bottom">82dp</dimen>
+</resources>

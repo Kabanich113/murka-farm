@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- UI text is sp-based: pixel sizes are derived with sp + fontScale,
+         then scaled by this factor (100 = original, 80 = ~20% smaller). -->
+    <integer name="game_text_scale_percent">80</integer>
+</resources>

@@ -70,7 +70,7 @@ public class Panels {
                 float bx = x + tileW - g.dp(8);
                 float by = y + g.dp(10);
                 Art.circle(c, g.ui, bx, by, g.dp(10), GameView.COL_BROWN);
-                Art.text(c, g.tp, String.valueOf(count), bx, by + g.dp(3.8f),
+                g.txt(c, String.valueOf(count), bx, by + g.dp(3.8f),
                         g.dp(10), 0xFFFFF3DA, Paint.Align.CENTER, true);
             } else {
                 Art.circle(c, g.ui, x + tileW - g.dp(8), y + g.dp(10), g.dp(9), 0x22907B64);
@@ -96,7 +96,7 @@ public class Panels {
         Art.circle(c, g.ui, x + g.dp(4), y - g.dp(4), g.dp(4), color);
         g.txt(c, label, x + g.dp(12), y, g.dp(11), GameView.COL_TEXT_SOFT,
                 Paint.Align.LEFT, false);
-        g.tp.setTextSize(g.dp(11));
+        g.tp.setTextSize(g.textPx(g.dp(11)));
         return x + g.dp(12) + g.tp.measureText(label) * 1.05f;
     }
 

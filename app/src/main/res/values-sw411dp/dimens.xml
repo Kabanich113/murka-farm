@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rectangle/tablet class: sw >= 411dp (main target, POCO X6 Pro at 440dpi) -->
+    <dimen name="hud_height">44dp</dimen>
+    <dimen name="hud_pad">12dp</dimen>
+    <dimen name="hud_gap">8dp</dimen>
+    <dimen name="hud_coin_w">118dp</dimen>
+    <dimen name="hud_day_w">108dp</dimen>
+    <dimen name="hud_inv_w">106dp</dimen>
+    <dimen name="hud_tasks_w">126dp</dimen>
+
+    <dimen name="hint_max_w">430dp</dimen>
+    <dimen name="hint_min_w">220dp</dimen>
+    <dimen name="hint_bottom">22dp</dimen>
+
+    <dimen name="toast_h">34dp</dimen>
+    <dimen name="toast_max_w">460dp</dimen>
+    <dimen name="toast_top">64dp</dimen>
+
+    <dimen name="panel_max_w">1120dp</dimen>
+    <dimen name="panel_margin">10dp</dimen>
+    <dimen name="panel_header_h">56dp</dimen>
+    <dimen name="panel_corner">22dp</dimen>
+
+    <dimen name="action_radius">52dp</dimen>
+    <dimen name="joystick_radius">64dp</dimen>
+    <dimen name="action_margin_x">88dp</dimen>
+    <dimen name="action_margin_y">94dp</dimen>
+    <dimen name="joystick_margin_x">108dp</dimen>
+    <dimen name="controls_bottom">96dp</dimen>
+</resources>
